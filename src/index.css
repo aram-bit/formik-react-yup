@@ -1,0 +1,39 @@
+.form-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+}
+.form {
+  display: grid;
+  gap: 1rem;
+}
+label {
+  width: 150px;
+}
+.input {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+.input input {
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+  color: black;
+  border: 1px solid gray;
+}
+.input input:hover,
+input:focus {
+  outline: 0;
+}
+button {
+  padding: 0.5rem;
+  font-size: large;
+  font-weight: 800;
+  border: 1px solid gray;
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+.error{
+    color: red;
+}
