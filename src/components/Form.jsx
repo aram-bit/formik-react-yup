@@ -45,6 +45,7 @@ function Form() {
     initialValues,
     validationSchema,
     onSubmit,
+    validateOnMount:true
   });
   return (
     <div className="form-container">
@@ -65,7 +66,7 @@ function Form() {
           type="password"
         />
 
-        <button type="submit">Submit</button>
+        <button type="submit" disabled={!formik.isValid}>Submit</button>
       </form>
     </div>
   );
