@@ -8,8 +8,10 @@ function Form() {
   };
   const initialValues = {
     name: "",
-    email:"",
-    phoneNumber:""
+    email: "",
+    phoneNumber: "",
+    password: "",
+    confirmPassword: "",
   };
   const validationSchema = Yup.object({
     name: Yup.string()
@@ -23,7 +25,21 @@ function Form() {
       ),
     phoneNumber: Yup.string()
       .required("phoneNumber is required")
-      .matches(/^[0-9]{11}$/, "phone number is invalid").nullable(),
+      .matches(/^[0-9]{11}$/, "phone number is invalid")
+      .nullable(),
+    password: Yup.string()
+      .required("Password is required")
+      .min(8, "Password must be at least 8 characters long")
+      .matches(/[a-z]/, "Password must contain at least one lowercase letter")
+      .matches(/[A-Z]/, "Password must contain at least one uppercase letter")
+      .matches(/[0-9]/, "Password must contain at least one number")
+      .matches(
+        /[^a-zA-Z0-9]/,
+        "Password must contain at least one special character"
+      ),
+    confirmPassword: Yup.string()
+      .required("Confirm Password is required")
+      .oneOf([Yup.ref("password"), null], "Passwords must match"),
   });
   const formik = useFormik({
     initialValues,
@@ -36,6 +52,18 @@ function Form() {
         <InputFormik name="name" label="Full Name" formik={formik} />
         <InputFormik name="email" label="Email address" formik={formik} />
         <InputFormik name="phoneNumber" label="Phone Number" formik={formik} />
+        <InputFormik
+          name="password"
+          label="PassWord"
+          formik={formik}
+          type="password"
+        />
+        <InputFormik
+          name="confirmPassword"
+          label="Confirm Password"
+          formik={formik}
+          type="password"
+        />
 
         <button type="submit">Submit</button>
       </form>
