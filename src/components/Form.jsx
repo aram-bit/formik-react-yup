@@ -3,13 +3,20 @@ import InputFormik from "./InputFormik";
 import { useFormik } from "formik";
 import * as Yup from "yup";
 import RadioBtn from "./RadioBtn";
+import Select from "./Select";
 function Form() {
   const onSubmit = (values) => {
     console.log(values);
   };
-    const radioOptions = [
+  const radioOptions = [
     { label: "Female", value: "0" },
     { label: "Male", value: "1" },
+  ];
+  const selectOptions = [
+    { label: "Select Nationality...", value: "" },
+    { label: "Iran", value: "IR" },
+    { label: "United States", value: "USA" },
+    { label: "France", value: "FR" },
   ];
   const initialValues = {
     name: "",
@@ -18,6 +25,7 @@ function Form() {
     password: "",
     confirmPassword: "",
     gender: "",
+    nationality: "",
   };
   const validationSchema = Yup.object({
     name: Yup.string()
@@ -46,7 +54,8 @@ function Form() {
     confirmPassword: Yup.string()
       .required("Confirm Password is required")
       .oneOf([Yup.ref("password"), null], "Passwords must match"),
-      gender:Yup.string().required("Gender is required")
+    gender: Yup.string().required("Gender is required"),
+    nationality: Yup.string().required("Nationality is required"),
   });
   const formik = useFormik({
     initialValues,
@@ -65,22 +74,18 @@ function Form() {
           name="password"
           label="PassWord"
           formik={formik}
-          // type="password"
+          type="password"
         />
         <InputFormik
           name="confirmPassword"
           label="Confirm Password"
           formik={formik}
-          // type="password"
+          type="password"
         />
         <div className="btns">
-          <RadioBtn
-            name="gender"
-            formik={formik}
-            radioOptions={radioOptions}
-          />
+          <RadioBtn name="gender" formik={formik} radioOptions={radioOptions} />
         </div>
-
+        <Select name="nationality" formik={formik} selectOptions={selectOptions} />
         <button type="submit" disabled={!formik.isValid}>
           Submit
         </button>

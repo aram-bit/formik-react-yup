@@ -15,7 +15,7 @@ function RadioBtn({name,  formik, radioOptions }) {
           />
           <label htmlFor={item.value}>{item.label}</label>
           {formik.errors[name] && formik.touched[name] && (
-            <div>{formik.errors[name]}</div>
+            <div className="error">{formik.errors[name]}</div>
           )}
         </React.Fragment>
       ))}
