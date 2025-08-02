@@ -4,6 +4,7 @@ import { useFormik } from "formik";
 import * as Yup from "yup";
 import RadioBtn from "./RadioBtn";
 import Select from "./Select";
+import CheckBox from "./CheckBox";
 function Form() {
   const onSubmit = (values) => {
     console.log(values);
@@ -18,6 +19,10 @@ function Form() {
     { label: "United States", value: "USA" },
     { label: "France", value: "FR" },
   ];
+  const checkboxOptions = [
+    { label: "React.js", value: "React" },
+    { label: "JavaScript", value: "Js" },
+  ];
   const initialValues = {
     name: "",
     email: "",
@@ -26,6 +31,7 @@ function Form() {
     confirmPassword: "",
     gender: "",
     nationality: "",
+    intrests: [],
   };
   const validationSchema = Yup.object({
     name: Yup.string()
@@ -56,6 +62,9 @@ function Form() {
       .oneOf([Yup.ref("password"), null], "Passwords must match"),
     gender: Yup.string().required("Gender is required"),
     nationality: Yup.string().required("Nationality is required"),
+    intrests: Yup.array()
+      .min(1, "Select at least one option")
+      .required("Required"),
   });
   const formik = useFormik({
     initialValues,
@@ -85,7 +94,16 @@ function Form() {
         <div className="btns">
           <RadioBtn name="gender" formik={formik} radioOptions={radioOptions} />
         </div>
-        <Select name="nationality" formik={formik} selectOptions={selectOptions} />
+        <Select
+          name="nationality"
+          formik={formik}
+          selectOptions={selectOptions}
+        />
+        <CheckBox
+          formik={formik}
+          checkboxOptions={checkboxOptions}
+          name="intrests"
+        />
         <button type="submit" disabled={!formik.isValid}>
           Submit
         </button>
