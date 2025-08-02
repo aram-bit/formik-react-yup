@@ -2,16 +2,22 @@ import React from "react";
 import InputFormik from "./InputFormik";
 import { useFormik } from "formik";
 import * as Yup from "yup";
+import RadioBtn from "./RadioBtn";
 function Form() {
   const onSubmit = (values) => {
     console.log(values);
   };
+    const radioOptions = [
+    { label: "Female", value: "0" },
+    { label: "Male", value: "1" },
+  ];
   const initialValues = {
     name: "",
     email: "",
     phoneNumber: "",
     password: "",
     confirmPassword: "",
+    gender: "",
   };
   const validationSchema = Yup.object({
     name: Yup.string()
@@ -40,13 +46,15 @@ function Form() {
     confirmPassword: Yup.string()
       .required("Confirm Password is required")
       .oneOf([Yup.ref("password"), null], "Passwords must match"),
+      gender:Yup.string().required("Gender is required")
   });
   const formik = useFormik({
     initialValues,
     validationSchema,
     onSubmit,
-    validateOnMount:true
+    validateOnMount: true,
   });
+
   return (
     <div className="form-container">
       <form className="form" onSubmit={formik.handleSubmit}>
@@ -57,16 +65,25 @@ function Form() {
           name="password"
           label="PassWord"
           formik={formik}
-          type="password"
+          // type="password"
         />
         <InputFormik
           name="confirmPassword"
           label="Confirm Password"
           formik={formik}
-          type="password"
+          // type="password"
         />
+        <div className="btns">
+          <RadioBtn
+            name="gender"
+            formik={formik}
+            radioOptions={radioOptions}
+          />
+        </div>
 
-        <button type="submit" disabled={!formik.isValid}>Submit</button>
+        <button type="submit" disabled={!formik.isValid}>
+          Submit
+        </button>
       </form>
     </div>
   );
