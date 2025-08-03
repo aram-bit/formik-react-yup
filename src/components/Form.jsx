@@ -5,6 +5,7 @@ import * as Yup from "yup";
 import RadioBtn from "./RadioBtn";
 import Select from "./Select";
 import CheckBox from "./CheckBox";
+import Terms from "./Terms";
 function Form() {
   const onSubmit = (values) => {
     console.log(values);
@@ -32,6 +33,7 @@ function Form() {
     gender: "",
     nationality: "",
     intrests: [],
+    terms: false,
   };
   const validationSchema = Yup.object({
     name: Yup.string()
@@ -65,6 +67,12 @@ function Form() {
     intrests: Yup.array()
       .min(1, "Select at least one option")
       .required("Required"),
+    terms: Yup.boolean()
+      .required("Accepting the website's terms and conditions is mandatory")
+      .oneOf(
+        [true],
+        "Accepting the website's terms and conditions is mandatory"
+      ),
   });
   const formik = useFormik({
     initialValues,
@@ -103,6 +111,13 @@ function Form() {
           formik={formik}
           checkboxOptions={checkboxOptions}
           name="intrests"
+        />
+        <Terms
+          formik={formik}
+          label="I agree with terms"
+          id="terms"
+          name="terms"
+          value={true}
         />
         <button type="submit" disabled={!formik.isValid}>
           Submit
