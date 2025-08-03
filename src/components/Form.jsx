@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import InputFormik from "./InputFormik";
 import { useFormik } from "formik";
 import * as Yup from "yup";
@@ -6,7 +6,16 @@ import RadioBtn from "./RadioBtn";
 import Select from "./Select";
 import CheckBox from "./CheckBox";
 import Terms from "./Terms";
+import axios from "axios";
 function Form() {
+  const [formValues, setFormValues] = useState(null);
+  useEffect(() => {
+    axios
+      .get("http://localhost:3000/users/1")
+      .then((res) => setFormValues(res.data))
+      .catch((err) => console.log(err));
+  }, []);
+
   const onSubmit = (values) => {
     console.log(values);
   };
@@ -75,10 +84,11 @@ function Form() {
       ),
   });
   const formik = useFormik({
-    initialValues,
+    initialValues: formValues || initialValues,
     validationSchema,
     onSubmit,
     validateOnMount: true,
+    enableReinitialize: true,
   });
 
   return (
